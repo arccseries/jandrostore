@@ -3,53 +3,70 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JandroSeries Store</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Inter:wght@400;700;800&display=swap');
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{
-    font-family:'Inter',sans-serif;color:#fff;overflow-x:hidden;
-    background-image:url('https://files.catbox.moe/553dl4.jpg');
-    background-size:cover;
-    background-position:center top;
-    background-attachment:fixed;
-    background-repeat:no-repeat;
-    background-color:#000;
-    min-height:100vh;
-  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
+  body{font-family:'Inter',sans-serif;color:#fff;overflow-x:hidden;background-image:url('https://files.catbox.moe/553dl4.jpg');background-size:cover;background-position:center top;background-attachment:fixed;background-repeat:no-repeat;background-color:#000;min-height:100vh}
   body::before{content:'';position:fixed;inset:0;background:linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,.75), rgba(0,0,0,.9));z-index:-1}
-
-  /* === PEMBUKAAN === */
+  input{user-select:text;-webkit-user-select:text}
   #welcome{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(12px);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:.6s}
   #welcome.hide{opacity:0;visibility:hidden;pointer-events:none}
-  #welcome .logoBesar{font-size:60px;margin-bottom:10px}
-  #welcome h1{font-family:'Newsreader',serif;font-size:38px;line-height:1.1}
-  #welcome h1 i{color:#D97757}
+  #welcome h1{font-family:'Newsreader',serif;font-size:38px;line-height:1.1} #welcome h1 i{color:#D97757}
   #welcome p{opacity:.85;font-size:14px;margin:12px 0 22px;line-height:1.5}
-  #lanjutBtn{background:#D97757;color:#fff;border:none;padding:15px 32px;border-radius:99px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 25px rgba(217,119,87,.5)}
-  #lanjutBtn:active{transform:scale(.95)}
-
-  /* === INTRO VIDEO - UDAH BLUR, NGGAK ADA HITAM LAGI === */
+  #lanjutBtn{background:#D97757;color:#fff;border:none;padding:15px 32px;border-radius:99px;font-weight:800;font-size:16px;cursor:pointer}
   #intro{position:fixed;inset:0;background:#000;z-index:100;display:flex;align-items:center;justify-content:center;transition:.6s;overflow:hidden}
   #intro.hide{opacity:0;visibility:hidden;pointer-events:none}
-  #introVideoBlur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(25px) brightness(.7);transform:scale(1.2)}
+  #introVideoBlur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.6);transform:scale(1.3);opacity:.9}
   #introVideo{position:relative;width:100%;height:100%;object-fit:contain;z-index:2}
   #skipBtn{position:absolute;bottom:24px;right:20px;background:#D97757;color:#fff;border:none;padding:12px 20px;border-radius:99px;font-weight:700;cursor:pointer;z-index:5}
-
-  /* === STORE === */
   .nav{position:sticky;top:0;background:rgba(0,0,0,.55);backdrop-filter:blur(12px);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.15);z-index:10}
   .logo{font-weight:800;font-size:20px}.logo span{color:#D97757}
-  .cartBtn{background:#fff;color:#000;border:none;padding:9px 16px;border-radius:99px;font-weight:700}
+  .navBtns{display:flex;gap:8px;align-items:center}
+  .cartBtn{background:#fff;color:#000;border:none;padding:9px 14px;border-radius:99px;font-weight:700;cursor:pointer}
+  .loginBtn{background:#D97757;color:#fff;border:none;padding:9px 16px;border-radius:99px;font-weight:800;cursor:pointer}
+  .userPill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700;max-width:170px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .verified{color:#1DA1F2;font-size:13px;font-weight:900}
   .hero{padding:32px 18px;text-align:center}
-  .hero h1{font-family:'Newsreader',serif;font-size:40px;line-height:1;text-shadow:0 4px 20px rgba(0,0,0,.6)} .hero h1 i{color:#D97757}
-  .hero p{opacity:.85;font-size:14px;margin-top:8px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
-  .replayIntro{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;cursor:pointer;margin-top:14px;backdrop-filter:blur(10px)}
+  .hero h1{font-family:'Newsreader',serif;font-size:40px;line-height:1} .hero h1 i{color:#D97757}
+  .hero p{opacity:.85;font-size:14px;margin-top:8px}
+  .replayIntro{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;cursor:pointer;margin-top:14px}
   .empty{margin:10px 18px 120px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:36px 20px;text-align:center}
   .empty h2{font-family:'Newsreader',serif;font-size:26px}
   .empty p{opacity:.85;font-size:14px;margin:10px 0 18px;line-height:1.5}
   .empty a{display:inline-block;background:#D97757;color:#fff;text-decoration:none;padding:12px 22px;border-radius:99px;font-weight:700}
   .cartBar{position:fixed;bottom:16px;left:16px;right:16px;background:#1A1512;color:#fff;padding:14px 16px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;z-index:20;border:1px solid rgba(255,255,255,.15)}
   .cartBar button{background:#D97757;color:#fff;border:none;padding:10px 18px;border-radius:99px;font-weight:700}
-  #tombolMusik{position:fixed;bottom:85px;right:16px;z-index:30;background:#D97757;color:#fff;border:none;width:50px;height:50px;border-radius:50%;font-size:22px;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,.5)}
+  #tombolMusik{position:fixed;bottom:85px;right:16px;z-index:30;background:#D97757;color:#fff;border:none;width:50px;height:50px;border-radius:50%;font-size:22px;cursor:pointer}
+  #loginModal{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+  #loginModal.open{display:flex}
+  .loginBox{background:#1A1512;border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:24px;width:100%;max-width:340px;text-align:center}
+  .loginBox h2{font-family:'Newsreader',serif;font-size:26px;margin-bottom:4px}.loginBox p{font-size:12px;opacity:.7;margin-bottom:16px}
+  .loginBox input{width:100%;background:#26201c;border:1px solid rgba(255,255,255,.15);color:#fff;padding:12px 14px;border-radius:12px;margin-bottom:10px;outline:none}
+  .loginBox .btnUtama{width:100%;background:#D97757;color:#fff;border:none;padding:12px;border-radius:99px;font-weight:800;cursor:pointer;margin-top:4px}
+  .loginBox .btnGhost{width:100%;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:11px;border-radius:99px;font-weight:700;cursor:pointer;margin-top:8px}
+  .ownerTag{display:inline-block;background:#a855f7;color:#fff;font-size:10px;padding:3px 8px;border-radius:99px;margin-top:8px}
+  #chatBtn{position:fixed;bottom:85px;left:16px;z-index:40;background:#D97757;color:#fff;border:none;padding:12px 18px;border-radius:99px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 4px 20px rgba(217,119,87,.6);display:flex;align-items:center;gap:6px}
+  #chatBtn .dot{width:9px;height:9px;background:#4ade80;border-radius:50%}
+  #chatBox{position:fixed;bottom:140px;left:16px;right:16px;max-width:380px;z-index:50;background:#151110;border:1px solid rgba(255,255,255,.2);border-radius:20px;overflow:hidden;display:none;flex-direction:column;box-shadow:0 15px 40px rgba(0,0,0,.6)}
+  #chatBox.open{display:flex}
+  .chatHead{background:#D97757;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+  .chatHead small{display:block;font-size:11px;opacity:.85;font-weight:400}
+  .chatHead button{background:rgba(0,0,0,.25);color:#fff;border:none;width:28px;height:28px;border-radius:50%;cursor:pointer}
+  #chatMessages{height:280px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#0f0c0a}
+  .msg{max-width:88%;padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.4;word-break:break-word;position:relative}
+  .msg small{display:block;font-size:10px;opacity:.6;margin-bottom:2px}
+  .msg.me{background:#D97757;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .msg.other{background:#26201c;color:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.owner{background:#2a1e2e;border:1px solid #a855f7;align-self:flex-start;border-bottom-left-radius:4px}
+  .msg .hapus{position:absolute;top:2px;right:6px;cursor:pointer;font-size:11px;opacity:.7}
+  .chatInput{display:flex;padding:10px;gap:8px;background:#1A1512}
+  .chatInput input{flex:1;background:#26201c;border:1px solid rgba(255,255,255,.15);color:#fff;padding:10px 12px;border-radius:99px;outline:none;font-size:13px}
+  .chatInput button{background:#D97757;color:#fff;border:none;padding:10px 16px;border-radius:99px;font-weight:800;cursor:pointer}
+  .chatLock{padding:14px;text-align:center;font-size:12px;opacity:.8;background:#1A1512}
+  .chatLock button{background:#D97757;color:#fff;border:none;padding:8px 16px;border-radius:99px;font-weight:800;margin-top:8px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -58,20 +75,25 @@
 <button id="tombolMusik" onclick="toggleMusik()">🔊</button>
 
 <div id="welcome">
-  <div class="logoBesar">🛍️</div>
+  <div style="font-size:60px">🛍️</div>
   <h1>Selamat Datang di<br><i>JandroSeries Store</i></h1>
   <p>Termurah, Tercepat, Terpercaya.<br>Pencet Lanjutkan buat masuk + nyalain musiknya!</p>
   <button id="lanjutBtn" onclick="lanjutkan()">Lanjutkan →</button>
 </div>
 
-<!-- INTRO VIDEO BLUR -->
 <div id="intro" class="hide">
-  <video id="introVideoBlur" src="https://files.catbox.moe/v0b27o.mp4" muted playsinline></video>
-  <video id="introVideo" src="https://files.catbox.moe/v0b27o.mp4" muted playsinline></video>
+  <video id="introVideoBlur" src="https://files.catbox.moe/v0b27o.mp4" muted playsinline preload="auto"></video>
+  <video id="introVideo" src="https://files.catbox.moe/v0b27o.mp4" muted playsinline preload="auto"></video>
   <button id="skipBtn" onclick="masukToko()">Lewati Intro →</button>
 </div>
 
-<div class="nav"><div class="logo">Jandro<span>Series</span> Store</div><button class="cartBtn">🛒 (0)</button></div>
+<div class="nav"><div class="logo">Jandro<span>Series</span> Store</div>
+  <div class="navBtns">
+    <span id="userPill" class="userPill" style="display:none"></span>
+    <button id="loginBtnNav" class="loginBtn" onclick="bukaLogin()">Login</button>
+    <button class="cartBtn">🛒 (0)</button>
+  </div>
+</div>
 
 <div class="hero">
   <h1>Selamat Datang di <i>JandroSeries</i></h1>
@@ -88,31 +110,190 @@
 
 <div class="cartBar"><div><b>Total: Rp 0</b><div style="font-size:12px;opacity:.7">Belum ada produk</div></div><button onclick="window.open('https://wa.me/62895622293712?text=Halo%20JandroSeries!%20Mau%20checkout%20dong','_blank')">Checkout WA →</button></div>
 
+<button id="chatBtn" onclick="toggleChat()">💬 Chat Global <span class="dot"></span></button>
+
+<div id="chatBox">
+  <div class="chatHead"><div><b>💬 Chat Global JandroSeries</b><small id="chatStatus">Pencet buat load chat...</small></div><button onclick="toggleChat()">✕</button></div>
+  <div id="chatMessages"><div style="text-align:center;font-size:12px;opacity:.6;padding:20px">Pencet Chat Global buat load chat...</div></div>
+  <div id="chatLock" class="chatLock">Login dulu bre buat ikut chat!<br><button onclick="toggleChat();bukaLogin()">Login Sekarang</button></div>
+  <div id="chatForm" class="chatInput" style="display:none">
+    <input id="chatInput" placeholder="Ketik pesan..." maxlength="200" onkeydown="if(event.key==='Enter') kirimChat()">
+    <button onclick="kirimChat()">Kirim</button>
+  </div>
+</div>
+
+<div id="loginModal">
+  <div class="loginBox">
+    <h2 id="loginTitle">Login JandroSeries</h2>
+    <p id="loginDesc">Masuk buat ikut Chat Global + Checkout lebih cepet</p>
+    <input id="loginNama" placeholder="Nama lu (buat daftar aja)">
+    <input id="loginEmail" placeholder="Email" type="email">
+    <input id="loginPass" placeholder="Password" type="password">
+    <div id="ownerHint" style="display:none"><span class="ownerTag">👑 MODE OWNER - AKSES PENUH</span><p style="margin-top:8px">Email owner terdeteksi! Lu bisa hapus chat siapa aja.</p></div>
+    <button class="btnUtama" onclick="doLogin()">Login</button>
+    <button class="btnGhost" onclick="doDaftar()">Belum punya akun? Daftar</button>
+    <button class="btnGhost" onclick="tutupLogin()" style="border:none;opacity:.6">Tutup</button>
+    <p id="loginError" style="color:#ff6b6b;font-size:12px;margin-top:10px"></p>
+  </div>
+</div>
+
 <script>
-const welcome=document.getElementById('welcome');
-const intro=document.getElementById('intro');
-const video=document.getElementById('introVideo');
-const videoBlur=document.getElementById('introVideoBlur');
-const musik=document.getElementById('musikJandro');
-const tombolMusik=document.getElementById('tombolMusik');
-let lagiMain=true;
+// ===== CONFIG BARU - JANDROSTORE + REALTIME DATABASE =====
+const firebaseConfig = {
+  apiKey: "AIzaSyANyzFbF5ltBCH9LDW8bHA6NSVTZBD0ZEQ",
+  authDomain: "jandrostore.firebaseapp.com",
+  databaseURL: "https://jandrostore-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "jandrostore",
+  storageBucket: "jandrostore.firebasestorage.app",
+  messagingSenderId: "767477141732",
+  appId: "1:767477141732:web:848fdb6c58cb7d864f1cf1"
+};
+// ===== OWNER SUDAH DI-SET: kingjandro@gmail.com =====
+const OWNER_EMAIL = "kingjandro@gmail.com";
+const OWNER_NAME = "king Jandro";
 
-function lanjutkan(){
-  welcome.classList.add('hide');
-  intro.classList.remove('hide');
-  video.currentTime=0; videoBlur.currentTime=0;
-  video.play(); videoBlur.play();
-  musik.play().catch(()=>{});
-  tombolMusik.innerHTML='🔊';
-  lagiMain=true;
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const rdb = firebase.database();
+
+// === KUNCI F12 ===
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+  if(e.key === 'F12') e.preventDefault();
+  if(e.ctrlKey && e.shiftKey && ['I','i','J','j','C','c'].includes(e.key)) e.preventDefault();
+  if(e.ctrlKey && ['u','U','s','S'].includes(e.key)) e.preventDefault();
+});
+setInterval(()=>{
+  if(window.outerWidth - window.innerWidth > 160 || window.outerHeight - window.innerHeight > 160){
+    document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#000;color:#fff;text-align:center"><h2>⛔ DILARANG NGINTIP BRE!</h2></div>';
+  }
+}, 1000);
+
+// === INTRO + MUSIK ===
+const welcome=document.getElementById('welcome'), intro=document.getElementById('intro'), video=document.getElementById('introVideo'), videoBlur=document.getElementById('introVideoBlur'), musik=document.getElementById('musikJandro'), tombolMusik=document.getElementById('tombolMusik');
+let lagiMain=true, blurTimer=null;
+function syncBlur(){ clearInterval(blurTimer); blurTimer=setInterval(()=>{ if(Math.abs(videoBlur.currentTime-video.currentTime)>0.4) videoBlur.currentTime=video.currentTime; videoBlur.play(); setTimeout(()=>videoBlur.pause(),150); },400); }
+function lanjutkan(){ welcome.classList.add('hide'); intro.classList.remove('hide'); video.currentTime=0; videoBlur.currentTime=0; video.play(); videoBlur.play(); syncBlur(); musik.play().catch(()=>{}); }
+function masukToko(){ intro.classList.add('hide'); video.pause(); videoBlur.pause(); clearInterval(blurTimer); }
+function putarIntroLagi(){ intro.classList.remove('hide'); video.currentTime=0; videoBlur.currentTime=0; video.play(); videoBlur.play(); syncBlur(); }
+video.onended=()=>masukToko();
+function toggleMusik(){ if(lagiMain){musik.pause();tombolMusik.innerHTML='🔇';lagiMain=false;} else{musik.play();tombolMusik.innerHTML='🔊';lagiMain=true;} }
+
+// === LOGIN ===
+let currentUser=null, isOwner=false;
+function bukaLogin(){ document.getElementById('loginModal').classList.add('open'); }
+function tutupLogin(){ document.getElementById('loginModal').classList.remove('open'); }
+document.getElementById('loginEmail').addEventListener('input', e=>{
+  const isO = e.target.value.trim().toLowerCase()===OWNER_EMAIL;
+  document.getElementById('ownerHint').style.display = isO ? 'block' : 'none';
+  document.getElementById('loginTitle').innerText = isO ? '👑 Login Owner' : 'Login JandroSeries';
+});
+async function doDaftar(){
+  const nama=document.getElementById('loginNama').value.trim();
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPass').value;
+  try{
+    const cred=await auth.createUserWithEmailAndPassword(email,pass);
+    // Kalo owner, paksa namanya jadi king Jandro
+    const finalNama = email.toLowerCase()===OWNER_EMAIL ? OWNER_NAME : (nama || email.split('@')[0]);
+    await cred.user.updateProfile({displayName: finalNama});
+    document.getElementById('loginError').innerText='Akun berhasil dibuat! Sekarang pencet Login ✅';
+  }catch(e){ document.getElementById('loginError').innerText=e.message; }
 }
-function masukToko(){ intro.classList.add('hide'); video.pause(); videoBlur.pause(); }
-function putarIntroLagi(){ intro.classList.remove('hide'); video.currentTime=0; videoBlur.currentTime=0; video.play(); videoBlur.play(); }
-video.onended=()=>{ masukToko(); };
+async function doLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPass').value;
+  try{ 
+    const cred = await auth.signInWithEmailAndPassword(email,pass);
+    // Auto benerin nama owner kalo masih salah / kosong
+    if(email.toLowerCase()===OWNER_EMAIL && cred.user.displayName !== OWNER_NAME){
+      await cred.user.updateProfile({displayName: OWNER_NAME});
+    }
+    tutupLogin(); 
+  }
+  catch(e){ document.getElementById('loginError').innerText=e.message; }
+}
+function doLogout(){ auth.signOut(); }
 
-function toggleMusik(){
-  if(lagiMain){ musik.pause(); tombolMusik.innerHTML='🔇'; lagiMain=false; }
-  else{ musik.play(); tombolMusik.innerHTML='🔊'; lagiMain=true; }
+auth.onAuthStateChanged(user=>{
+  currentUser=user;
+  const pill=document.getElementById('userPill'), btn=document.getElementById('loginBtnNav');
+  if(user){
+    isOwner = user.email.toLowerCase()===OWNER_EMAIL;
+    // Kalo owner, tampilannya selalu king Jandro + centang biru
+    const displayNama = isOwner ? OWNER_NAME : (user.displayName||user.email.split('@')[0]);
+    pill.style.display='block';
+    pill.innerHTML=(isOwner?'👑 OWNER • ':'')+displayNama+(isOwner?' <span class="verified">✓</span>':'');
+    pill.onclick=()=>{ if(confirm('Logout bre?')) doLogout(); };
+    btn.innerText='Logout'; btn.onclick=doLogout;
+    document.getElementById('chatLock').style.display='none';
+    document.getElementById('chatForm').style.display='flex';
+  } else {
+    isOwner=false;
+    pill.style.display='none'; btn.innerText='Login'; btn.onclick=bukaLogin;
+    document.getElementById('chatLock').style.display='block';
+    document.getElementById('chatForm').style.display='none';
+  }
+  if(chatTerbuka) loadChat();
+});
+
+// === CHAT GLOBAL - LAZY LOAD BIAR NGGAK LAG ===
+let chatTerbuka=false;
+let chatRef=null;
+
+function toggleChat(){
+  const box=document.getElementById('chatBox');
+  chatTerbuka = !box.classList.contains('open');
+  box.classList.toggle('open');
+  if(chatTerbuka){
+    loadChat();
+  } else {
+    if(chatRef) chatRef.off();
+    chatRef=null;
+  }
+}
+
+function loadChat(){
+  document.getElementById('chatStatus').innerText='Loading chat...';
+  chatRef = rdb.ref('chat_global').orderByChild('createdAt').limitToLast(30);
+  chatRef.on('value', snap=>{
+    const wrap=document.getElementById('chatMessages'); wrap.innerHTML='';
+    if(!snap.exists()){
+      wrap.innerHTML='<div style="text-align:center;font-size:12px;opacity:.6;padding:20px">Belum ada chat, lu yang pertama bre! 🔥</div>';
+      document.getElementById('chatStatus').innerText='0 pesan • Live 🔴';
+      return;
+    }
+    let count=0;
+    snap.forEach(child=>{
+      count++;
+      const m=child.val();
+      const key=child.key;
+      const d=document.createElement('div');
+      const isMe = currentUser && m.uid===currentUser.uid;
+      d.className='msg '+(m.isOwner ? 'owner' : isMe ? 'me' : 'other');
+      const btnHapus = isOwner ? '<span class="hapus" onclick="hapusChat(\''+key+'\')">🗑️</span>' : '';
+      const namaTampil = m.isOwner ? OWNER_NAME : m.nama;
+      d.innerHTML='<small>'+(m.isOwner ? '👑 ' : '')+namaTampil+(m.isOwner ? ' <span class="verified">✓</span>' : '')+'</small>'+m.teks + btnHapus;
+      wrap.appendChild(d);
+    });
+    wrap.scrollTop=wrap.scrollHeight;
+    document.getElementById('chatStatus').innerText=count+' pesan • Live 🔴';
+  });
+}
+
+async function kirimChat(){
+  const inp=document.getElementById('chatInput'); const teks=inp.value.trim();
+  if(!teks || !currentUser) return;
+  await rdb.ref('chat_global').push({
+    nama: isOwner ? OWNER_NAME : (currentUser.displayName || currentUser.email.split('@')[0]),
+    teks: teks, uid: currentUser.uid, isOwner: isOwner,
+    createdAt: Date.now()
+  });
+  inp.value='';
+}
+async function hapusChat(key){
+  if(!isOwner) return alert('Cuma owner yang bisa hapus bre!');
+  if(confirm('Hapus pesan ini?')) await rdb.ref('chat_global/'+key).remove();
 }
 </script>
 </body>
