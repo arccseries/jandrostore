@@ -9,7 +9,7 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Inter:wght@400;700;800&display=swap');
   *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
-  body{font-family:'Inter',sans-serif;color:#fff;overflow-x:hidden;background-image:url('https://files.catbox.moe/553dl4.jpg');background-size:cover;background-position:center top;background-attachment:fixed;background-repeat:no-repeat;background-color:#000;min-height:100vh}
+  body{font-family:'Inter',sans-serif;color:#fff;overflow-x:hidden;background-image:url('https://files.catbox.moe/553dl4.jpg');background-size:cover;background-position:center top;background-attachment:fixed;background-repeat:no-repeat;background-color:#000;min-height:100vh;padding-bottom:110px}
   body::before{content:'';position:fixed;inset:0;background:linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,.75), rgba(0,0,0,.9));z-index:-1}
   input{user-select:text;-webkit-user-select:text}
   #welcome{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(12px);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:.6s}
@@ -22,24 +22,32 @@
   #introVideoBlur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.6);transform:scale(1.3);opacity:.9}
   #introVideo{position:relative;width:100%;height:100%;object-fit:contain;z-index:2}
   #skipBtn{position:absolute;bottom:24px;right:20px;background:#D97757;color:#fff;border:none;padding:12px 20px;border-radius:99px;font-weight:700;cursor:pointer;z-index:5}
-  .nav{position:sticky;top:0;background:rgba(0,0,0,.55);backdrop-filter:blur(12px);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.15);z-index:10}
-  .logo{font-weight:800;font-size:20px}.logo span{color:#D97757}
-  .navBtns{display:flex;gap:8px;align-items:center}
-  .cartBtn{background:#fff;color:#000;border:none;padding:9px 14px;border-radius:99px;font-weight:700;cursor:pointer}
-  .loginBtn{background:#D97757;color:#fff;border:none;padding:9px 16px;border-radius:99px;font-weight:800;cursor:pointer}
-  .userPill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700;max-width:170px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+  /* === NAV - UDAH DIBENERIN BIAR NGGAK NABRAK === */
+  .nav{position:sticky;top:0;background:rgba(0,0,0,.65);backdrop-filter:blur(12px);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.15);z-index:10}
+  .logo{font-weight:800;font-size:18px;white-space:nowrap;flex-shrink:0}.logo span{color:#D97757}
+  .navBtns{display:flex;gap:6px;align-items:center;flex-shrink:0}
+  .cartBtn{background:#fff;color:#000;border:none;padding:8px 11px;border-radius:99px;font-weight:700;cursor:pointer;font-size:13px}
+  .loginBtn{background:#D97757;color:#fff;border:none;padding:8px 13px;border-radius:99px;font-weight:800;cursor:pointer;font-size:13px}
+  .userPill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:7px 10px;border-radius:99px;font-size:11px;font-weight:700;max-width:125px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   .verified{color:#1DA1F2;font-size:13px;font-weight:900}
-  .hero{padding:32px 18px;text-align:center}
-  .hero h1{font-family:'Newsreader',serif;font-size:40px;line-height:1} .hero h1 i{color:#D97757}
+
+  .hero{padding:28px 16px 16px;text-align:center}
+  .hero h1{font-family:'Newsreader',serif;font-size:36px;line-height:1.1} .hero h1 i{color:#D97757}
   .hero p{opacity:.85;font-size:14px;margin-top:8px}
   .replayIntro{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;cursor:pointer;margin-top:14px}
-  .empty{margin:10px 18px 120px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:36px 20px;text-align:center}
+  .empty{margin:16px 16px 20px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:32px 20px;text-align:center}
   .empty h2{font-family:'Newsreader',serif;font-size:26px}
   .empty p{opacity:.85;font-size:14px;margin:10px 0 18px;line-height:1.5}
   .empty a{display:inline-block;background:#D97757;color:#fff;text-decoration:none;padding:12px 22px;border-radius:99px;font-weight:700}
-  .cartBar{position:fixed;bottom:16px;left:16px;right:16px;background:#1A1512;color:#fff;padding:14px 16px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;z-index:20;border:1px solid rgba(255,255,255,.15)}
-  .cartBar button{background:#D97757;color:#fff;border:none;padding:10px 18px;border-radius:99px;font-weight:700}
-  #tombolMusik{position:fixed;bottom:85px;right:16px;z-index:30;background:#D97757;color:#fff;border:none;width:50px;height:50px;border-radius:50%;font-size:22px;cursor:pointer}
+
+  /* === BAWAH - UDAH DIJARAKIN BIAR NGGAK NUMPUK === */
+  .cartBar{position:fixed;bottom:12px;left:12px;right:12px;background:#1A1512;color:#fff;padding:12px 14px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;z-index:20;border:1px solid rgba(255,255,255,.15)}
+  .cartBar button{background:#D97757;color:#fff;border:none;padding:10px 16px;border-radius:99px;font-weight:700;font-size:13px}
+  #tombolMusik{position:fixed;bottom:88px;right:12px;z-index:30;background:#D97757;color:#fff;border:none;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,.4)}
+  #chatBtn{position:fixed;bottom:88px;left:12px;z-index:30;background:#D97757;color:#fff;border:none;padding:11px 16px;border-radius:99px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 4px 20px rgba(217,119,87,.6);display:flex;align-items:center;gap:6px}
+  #chatBtn .dot{width:9px;height:9px;background:#4ade80;border-radius:50%}
+
   #loginModal{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
   #loginModal.open{display:flex}
   .loginBox{background:#1A1512;border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:24px;width:100%;max-width:340px;text-align:center}
@@ -48,13 +56,17 @@
   .loginBox .btnUtama{width:100%;background:#D97757;color:#fff;border:none;padding:12px;border-radius:99px;font-weight:800;cursor:pointer;margin-top:4px}
   .loginBox .btnGhost{width:100%;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:11px;border-radius:99px;font-weight:700;cursor:pointer;margin-top:8px}
   .ownerTag{display:inline-block;background:#a855f7;color:#fff;font-size:10px;padding:3px 8px;border-radius:99px;margin-top:8px}
-  #chatBtn{position:fixed;bottom:85px;left:16px;z-index:40;background:#D97757;color:#fff;border:none;padding:12px 18px;border-radius:99px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 4px 20px rgba(217,119,87,.6);display:flex;align-items:center;gap:6px}
-  #chatBtn .dot{width:9px;height:9px;background:#4ade80;border-radius:50%}
-  #chatBox{position:fixed;bottom:140px;left:16px;right:16px;max-width:380px;z-index:50;background:#151110;border:1px solid rgba(255,255,255,.2);border-radius:20px;overflow:hidden;display:none;flex-direction:column;box-shadow:0 15px 40px rgba(0,0,0,.6)}
+
+  /* === CHAT - MODE NORMAL + FULLSCREEN === */
+  #chatBox{position:fixed;bottom:145px;left:12px;right:12px;max-width:380px;z-index:50;background:#151110;border:1px solid rgba(255,255,255,.2);border-radius:20px;overflow:hidden;display:none;flex-direction:column;box-shadow:0 15px 40px rgba(0,0,0,.6)}
   #chatBox.open{display:flex}
-  .chatHead{background:#D97757;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+  /* Kalo fullscreen, jadi full layar */
+  #chatBox.fullscreen{inset:0;left:0;right:0;top:0;bottom:0;max-width:none;border-radius:0;z-index:90}
+  #chatBox.fullscreen #chatMessages{flex:1;height:auto}
+  .chatHead{background:#D97757;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
   .chatHead small{display:block;font-size:11px;opacity:.85;font-weight:400}
-  .chatHead button{background:rgba(0,0,0,.25);color:#fff;border:none;width:28px;height:28px;border-radius:50%;cursor:pointer}
+  .chatHeadBtns{display:flex;gap:6px;flex-shrink:0}
+  .chatHeadBtns button{background:rgba(0,0,0,.25);color:#fff;border:none;min-width:30px;height:30px;padding:0 8px;border-radius:99px;cursor:pointer;font-weight:800;font-size:13px}
   #chatMessages{height:280px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#0f0c0a}
   .msg{max-width:88%;padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.4;word-break:break-word;position:relative}
   .msg small{display:block;font-size:10px;opacity:.6;margin-bottom:2px}
@@ -63,7 +75,7 @@
   .msg.owner{background:#2a1e2e;border:1px solid #a855f7;align-self:flex-start;border-bottom-left-radius:4px}
   .msg .hapus{position:absolute;top:2px;right:6px;cursor:pointer;font-size:11px;opacity:.7}
   .chatInput{display:flex;padding:10px;gap:8px;background:#1A1512}
-  .chatInput input{flex:1;background:#26201c;border:1px solid rgba(255,255,255,.15);color:#fff;padding:10px 12px;border-radius:99px;outline:none;font-size:13px}
+  .chatInput input{flex:1;background:#26201c;border:1px solid rgba(255,255,255,.15);color:#fff;padding:11px 12px;border-radius:99px;outline:none;font-size:13px}
   .chatInput button{background:#D97757;color:#fff;border:none;padding:10px 16px;border-radius:99px;font-weight:800;cursor:pointer}
   .chatLock{padding:14px;text-align:center;font-size:12px;opacity:.8;background:#1A1512}
   .chatLock button{background:#D97757;color:#fff;border:none;padding:8px 16px;border-radius:99px;font-weight:800;margin-top:8px;cursor:pointer}
@@ -113,9 +125,15 @@
 <button id="chatBtn" onclick="toggleChat()">💬 Chat Global <span class="dot"></span></button>
 
 <div id="chatBox">
-  <div class="chatHead"><div><b>💬 Chat Global JandroSeries</b><small id="chatStatus">Pencet buat load chat...</small></div><button onclick="toggleChat()">✕</button></div>
+  <div class="chatHead">
+    <div style="flex:1;min-width:0"><b>💬 Chat Global JandroSeries</b><small id="chatStatus">Pencet buat load chat...</small></div>
+    <div class="chatHeadBtns">
+      <button id="fullscreenBtn" onclick="toggleFullscreen()" title="Fullscreen">⛶</button>
+      <button onclick="tutupChat()" title="Tutup">✕</button>
+    </div>
+  </div>
   <div id="chatMessages"><div style="text-align:center;font-size:12px;opacity:.6;padding:20px">Pencet Chat Global buat load chat...</div></div>
-  <div id="chatLock" class="chatLock">Login dulu bre buat ikut chat!<br><button onclick="toggleChat();bukaLogin()">Login Sekarang</button></div>
+  <div id="chatLock" class="chatLock">Login dulu bre buat ikut chat!<br><button onclick="tutupChat();bukaLogin()">Login Sekarang</button></div>
   <div id="chatForm" class="chatInput" style="display:none">
     <input id="chatInput" placeholder="Ketik pesan..." maxlength="200" onkeydown="if(event.key==='Enter') kirimChat()">
     <button onclick="kirimChat()">Kirim</button>
@@ -138,7 +156,6 @@
 </div>
 
 <script>
-// ===== CONFIG BARU - JANDROSTORE + REALTIME DATABASE =====
 const firebaseConfig = {
   apiKey: "AIzaSyANyzFbF5ltBCH9LDW8bHA6NSVTZBD0ZEQ",
   authDomain: "jandrostore.firebaseapp.com",
@@ -148,7 +165,6 @@ const firebaseConfig = {
   messagingSenderId: "767477141732",
   appId: "1:767477141732:web:848fdb6c58cb7d864f1cf1"
 };
-// ===== OWNER SUDAH DI-SET: kingjandro@gmail.com =====
 const OWNER_EMAIL = "kingjandro@gmail.com";
 const OWNER_NAME = "king Jandro";
 
@@ -156,7 +172,6 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const rdb = firebase.database();
 
-// === KUNCI F12 ===
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('keydown', e => {
   if(e.key === 'F12') e.preventDefault();
@@ -169,7 +184,6 @@ setInterval(()=>{
   }
 }, 1000);
 
-// === INTRO + MUSIK ===
 const welcome=document.getElementById('welcome'), intro=document.getElementById('intro'), video=document.getElementById('introVideo'), videoBlur=document.getElementById('introVideoBlur'), musik=document.getElementById('musikJandro'), tombolMusik=document.getElementById('tombolMusik');
 let lagiMain=true, blurTimer=null;
 function syncBlur(){ clearInterval(blurTimer); blurTimer=setInterval(()=>{ if(Math.abs(videoBlur.currentTime-video.currentTime)>0.4) videoBlur.currentTime=video.currentTime; videoBlur.play(); setTimeout(()=>videoBlur.pause(),150); },400); }
@@ -179,7 +193,6 @@ function putarIntroLagi(){ intro.classList.remove('hide'); video.currentTime=0; 
 video.onended=()=>masukToko();
 function toggleMusik(){ if(lagiMain){musik.pause();tombolMusik.innerHTML='🔇';lagiMain=false;} else{musik.play();tombolMusik.innerHTML='🔊';lagiMain=true;} }
 
-// === LOGIN ===
 let currentUser=null, isOwner=false;
 function bukaLogin(){ document.getElementById('loginModal').classList.add('open'); }
 function tutupLogin(){ document.getElementById('loginModal').classList.remove('open'); }
@@ -194,7 +207,6 @@ async function doDaftar(){
   const pass=document.getElementById('loginPass').value;
   try{
     const cred=await auth.createUserWithEmailAndPassword(email,pass);
-    // Kalo owner, paksa namanya jadi king Jandro
     const finalNama = email.toLowerCase()===OWNER_EMAIL ? OWNER_NAME : (nama || email.split('@')[0]);
     await cred.user.updateProfile({displayName: finalNama});
     document.getElementById('loginError').innerText='Akun berhasil dibuat! Sekarang pencet Login ✅';
@@ -205,7 +217,6 @@ async function doLogin(){
   const pass=document.getElementById('loginPass').value;
   try{ 
     const cred = await auth.signInWithEmailAndPassword(email,pass);
-    // Auto benerin nama owner kalo masih salah / kosong
     if(email.toLowerCase()===OWNER_EMAIL && cred.user.displayName !== OWNER_NAME){
       await cred.user.updateProfile({displayName: OWNER_NAME});
     }
@@ -220,7 +231,6 @@ auth.onAuthStateChanged(user=>{
   const pill=document.getElementById('userPill'), btn=document.getElementById('loginBtnNav');
   if(user){
     isOwner = user.email.toLowerCase()===OWNER_EMAIL;
-    // Kalo owner, tampilannya selalu king Jandro + centang biru
     const displayNama = isOwner ? OWNER_NAME : (user.displayName||user.email.split('@')[0]);
     pill.style.display='block';
     pill.innerHTML=(isOwner?'👑 OWNER • ':'')+displayNama+(isOwner?' <span class="verified">✓</span>':'');
@@ -237,20 +247,40 @@ auth.onAuthStateChanged(user=>{
   if(chatTerbuka) loadChat();
 });
 
-// === CHAT GLOBAL - LAZY LOAD BIAR NGGAK LAG ===
+// === CHAT + FULLSCREEN - YANG BARU ===
 let chatTerbuka=false;
 let chatRef=null;
+let isFullscreen=false;
 
 function toggleChat(){
   const box=document.getElementById('chatBox');
-  chatTerbuka = !box.classList.contains('open');
-  box.classList.toggle('open');
-  if(chatTerbuka){
-    loadChat();
+  if(box.classList.contains('open')){
+    tutupChat();
   } else {
-    if(chatRef) chatRef.off();
-    chatRef=null;
+    box.classList.add('open');
+    chatTerbuka=true;
+    loadChat();
   }
+}
+function tutupChat(){
+  const box=document.getElementById('chatBox');
+  box.classList.remove('open');
+  box.classList.remove('fullscreen');
+  isFullscreen=false;
+  document.getElementById('fullscreenBtn').innerText='⛶';
+  chatTerbuka=false;
+  if(chatRef) chatRef.off();
+  chatRef=null;
+}
+// Pencet ⛶ jadi fullscreen, pencet lagi balik ke kecil
+function toggleFullscreen(){
+  const box=document.getElementById('chatBox');
+  isFullscreen = !isFullscreen;
+  box.classList.toggle('fullscreen', isFullscreen);
+  document.getElementById('fullscreenBtn').innerText = isFullscreen ? '⛶' : '⛶';
+  // Scroll ke bawah lagi biar enak
+  const wrap=document.getElementById('chatMessages');
+  setTimeout(()=>{ wrap.scrollTop=wrap.scrollHeight; },100);
 }
 
 function loadChat(){
